@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value Invest Zone</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to bottom, #f9f9f9, #eef3f9);
+        margin: 0;
+        padding: 0;
+        color: #333;
+        overflow-x: hidden;
+    }
+    /* PAGE 1 */
+    #start-page {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to right, #004d7a, #0083b0);
+        color: white;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    #start-title {
+        font-size: 3.5rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        letter-spacing: 1px;
+    }
+    .subtitle {
+        font-size: 1.3rem;
+        max-width: 600px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+    #start-btn {
+        background: #ff7e5f;
+        padding: 15px 45px;
+        font-size: 1.3rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        font-weight: bold;
+    }
+    #start-btn:hover {
+        background: #feb47b;
+        transform: scale(1.05);
+    }
+
+    /* PAGE 2 */
+    header {
+        background: #004d7a;
+        color: white;
+        text-align: center;
+        padding: 25px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    .projects {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 30px;
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .project-btn {
+        background: #0083b0;
+        color: white;
+        padding: 18px 30px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1.3rem;
+        font-weight: bold;
+        box-shadow: 0px 5px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        min-width: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .project-btn::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: 0.5s;
+    }
+    .project-btn:hover::after {
+        left: 100%;
+    }
+    .project-btn:hover {
+        background: #00b4db;
+        transform: translateY(-4px);
+    }
+    .properties {
+        display: none;
+        background: white;
+        padding: 25px;
+        margin: 25px auto;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        width: 90%;
+        max-width: 750px;
+        animation: fadeIn 0.5s ease-in-out;
+        position: relative;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(15px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+    .back-btn {
+        background: #0083b0;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-bottom: 20px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .back-btn:hover {
+        background: #00b4db;
+        transform: translateX(-3px);
+    }
+    .back-btn i {
+        font-size: 1.1rem;
+    }
+    .property-image {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    .property-image:hover {
+        transform: scale(1.02);
+    }
+    .property-item {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        margin: 12px 0;
+        padding: 16px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        color: #222;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .property-item:nth-child(4) { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+    .property-item:nth-child(5) { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+    .property-item:nth-child(6) { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+    .property-item:nth-child(7) { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+    .property-item:nth-child(8) { background: linear-gradient(135deg, #f6d365, #fda085); }
+    .villa-section {
+        margin: 50px auto;
+        text-align: center;
+        padding: 25px;
+        max-width: 1200px;
+    }
+    .villa-btn {
+        background: #ff7e5f;
+        color: white;
+        padding: 15px 25px;
+        border: none;
+        margin: 8px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+    .villa-btn:hover {
+        background: #feb47b;
+        transform: scale(1.05);
+    }
+    .villa-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 30px;
+    }
+    .villa-gallery img {
+        width: 320px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+    }
+    .villa-gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+    .section-title {
+        text-align: center;
+        font-size: 2.2rem;
+        color: #004d7a;
+        margin: 40px 0 20px;
+        position: relative;
+    }
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #ff7e5f;
+        margin: 10px auto;
+        border-radius: 2px;
+    }
+    footer {
+        background: #004d7a;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        margin-top: 50px;
+    }
+    @media (max-width: 768px) {
+        #start-title {
+            font-size: 2.5rem;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+        }
+        .projects {
+            gap: 15px;
+            padding: 20px;
+        }
+        .project-btn {
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            min-width: 140px;
+        }
+        .villa-btn {
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+        .villa-gallery img {
+            width: 280px;
+            height: 180px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="start-page">
+    <div id="start-title">Value Invest Zone</div>
+    <div class="subtitle">Premium real estate investments with guaranteed returns. Explore our exclusive properties and villas in prime locations.</div>
+    <button id="start-btn" onclick="goToMain()">Discover Opportunities</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="main-page" style="display:none;">
+<header>Value Invest Zone</header>
+
+<div class="section-title">Our Premium Projects</div>
+<div class="projects">
+    <button class="project-btn" onclick="showProperties('KBP')">KBP</button>
+    <button class="project-btn" onclick="showProperties('Sricity')">Sricity</button>
+    <button class="project-btn" onclick="showProperties('Sunsiri')">Sunsiri</button>
+    <button class="project-btn" onclick="showProperties('Harivillu')">Harivillu</button>
+    <button class="project-btn" onclick="showProperties('X')">Project X</button>
+    <button class="project-btn" onclick="showProperties('Y')">Project Y</button>
+    <button class="project-btn" onclick="showProperties('Z')">Project Z</button>
+</div>
+
+<div class="properties" id="properties-box">
+    <button class="back-btn" onclick="hideProperties()">
+        <i>←</i> Back to Projects
+    </button>
+    <h2 id="project-title"></h2>
+    <img src="" id="project-img" class="property-image" alt="Project Image">
+    <div class="property-item">📍 Total Area: <span id="total-acra"></span></div>
+    <div class="property-item">📐 Plot Size: <span id="plot-size"></span></div>
+    <div class="property-item">💰 Cost: <span id="cost"></span></div>
+    <div class="property-item">🏢 Development Status: <span id="status">Approved & Ready</span></div>
+    <div class="property-item">📄 <a href="#" id="brochure-link" style="color:inherit; text-decoration:none;">Download Brochure</a></div>
+    <div class="property-item">📞 <a href="tel:+11234567890" id="call-link" style="color:inherit; text-decoration:none;">Call Now for Details</a></div>
+    <div class="property-item">🎥 <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" id="video-link" style="color:inherit; text-decoration:none;">Watch Project Video</a></div>
+</div>
+
+<div class="section-title">Luxury Villa Options</div>
+<div class="villa-section">
+    <button class="villa-btn" onclick="showVillas('4BHK')">4BHK Villas</button>
+    <button class="villa-btn" onclick="showVillas('3BHK')">3BHK Villas</button>
+    <button class="villa-btn" onclick="showVillas('2BHK')">2BHK Villas</button>
+    <div id="villa-gallery" class="villa-gallery"></div>
+</div>
+
+<footer>
+    © 2023 Value Invest Zone | Premium Real Estate Investments | Contact: info@valueinvestzone.com
+</footer>
+</div>
+
+<script>
+function goToMain() {
+    document.getElementById("start-page").style.display = "none";
+    document.getElementById("main-page").style.display = "block";
+}
+
+const projectData = {
+    "KBP": { 
+        acra: "50 Acres", 
+        plot: "200 sq yards", 
+        cost: "₹50 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80" 
+    },
+    "Sricity": { 
+        acra: "40 Acres", 
+        plot: "180 sq yards", 
+        cost: "₹45 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1200&q=80" 
+    },
+    "Sunsiri": { 
+        acra: "60 Acres", 
+        plot: "250 sq yards", 
+        cost: "₹60 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80" 
+    },
+    "Harivillu": { 
+        acra: "55 Acres", 
+        plot: "210 sq yards", 
+        cost: "₹52 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" 
+    },
+    "X": { 
+        acra: "30 Acres", 
+        plot: "150 sq yards", 
+        cost: "₹30 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" 
+    },
+    "Y": { 
+        acra: "35 Acres", 
+        plot: "160 sq yards", 
+        cost: "₹32 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" 
+    },
+    "Z": { 
+        acra: "45 Acres", 
+        plot: "190 sq yards", 
+        cost: "₹48 Lakhs", 
+        brochure: "#", 
+        img: "https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=1200&q=80" 
+    }
+};
+
+const villaImages = {
+    "4BHK": [
+        "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80"
+    ],
+    "3BHK": [
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=600&q=80"
+    ],
+    "2BHK": [
+        "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1600607688066-890987f09055?auto=format&fit=crop&w=600&q=80"
+    ]
+};
+
+function showProperties(name) {
+    document.getElementById("properties-box").style.display = "block";
+    document.getElementById("project-title").innerText = name + " Project Details";
+    document.getElementById("total-acra").innerText = projectData[name].acra;
+    document.getElementById("plot-size").innerText = projectData[name].plot;
+    document.getElementById("cost").innerText = projectData[name].cost;
+    document.getElementById("brochure-link").href = projectData[name].brochure;
+    document.getElementById("project-img").src = projectData[name].img;
+    
+    // Scroll to the properties section
+    document.getElementById("properties-box").scrollIntoView({behavior: 'smooth'});
+}
+
+// New function to hide properties and return to projects
+function hideProperties() {
+    document.getElementById("properties-box").style.display = "none";
+}
+
+function showVillas(type) {
+    const gallery = document.getElementById("villa-gallery");
+    gallery.innerHTML = "";
+    villaImages[type].forEach(img => {
+        const imgEl = document.createElement("img");
+        imgEl.src = img;
+        imgEl.alt = type + " Villa";
+        gallery.appendChild(imgEl);
+    });
+    
+    // Scroll to villa section
+    document.querySelector(".villa-section").scrollIntoView({behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
